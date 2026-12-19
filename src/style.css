@@ -89,3 +89,38 @@ footer h2 em{color:var(--yellow)}
 .footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:72px;padding-top:24px;border-top:1px solid rgba(255,246,233,.28);font:600 13px 'Space Grotesk';letter-spacing:1.4px;text-transform:uppercase;color:#cfc4ae}
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:52px}.hero-collage{min-height:460px;max-width:620px}.card-featured{grid-template-columns:1fr}.card-featured .card-media{aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:2px solid var(--ink)}.section-head{flex-direction:column;align-items:flex-start}}
 @media(max-width:700px){.site-header{padding:13px 5%}.logo{font-size:17px}.site-header nav{display:none}.header-cta{font-size:12px;padding:9px 14px}.hero{padding:46px 5% 64px;gap:40px}.hero h1{font-size:clamp(46px,14vw,64px);letter-spacing:-2px}.intro{font-size:16px}.btn{font-size:14px;padding:14px 20px}.hero-collage{min-height:380px}.frame-main{height:300px;width:92%}.frame-small{height:190px;width:56%}.badge{width:104px;height:104px;font-size:33px;bottom:12px}.work,.manifesto,.about,.approach,footer{padding-left:5%;padding-right:5%}.grid{grid-template-columns:1fr;gap:24px}.card-body,.card-featured .card-body{padding:23px}.rows p{padding:20px;gap:15px}.footer-bottom{margin-top:52px}}
+/* Motion: scroll reveal, hover lift/zoom, animated gradient and marquee. */
+:root{color-scheme:light}
+html{background:var(--paper)}
+.btn,.header-cta,.site-header nav a,.chip{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.chip:hover{transform:translateY(-3px) rotate(-1deg)}
+.ticker-track{will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.hero-copy>*{animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}.hero-copy>*:nth-child(4){animation-delay:.24s}.hero-copy>*:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.frame-main{animation:floaty 7s ease-in-out infinite}
+.frame-small{animation:floaty 8s ease-in-out -3s infinite}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.badge{animation:wobble 5s ease-in-out infinite}
+@keyframes wobble{0%,100%{rotate:-8deg}50%{rotate:-2deg}}
+.star{animation:spinStar 9s linear infinite}
+@keyframes spinStar{to{rotate:360deg}}
+.card-media img{transition:transform .65s cubic-bezier(.22,1,.36,1)}
+a.card:hover .card-media img{transform:scale(1.07)}
+.play{transition:transform .25s ease,background-color .25s ease}
+a.card:hover .play{transform:scale(1.12) rotate(-6deg);background:var(--orange);color:#fff}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+a.card:hover{transform:translate(-4px,-6px) rotate(-.5deg)}
+.watch{transition:gap .2s ease}.watch:hover{gap:12px}
+.manifesto{background-size:220% 220%;animation:gradientShift 10s ease-in-out infinite alternate}
+@keyframes gradientShift{from{background-position:0% 40%}to{background-position:100% 60%}}
+.rows p{transition:background-color .2s ease,padding-left .2s ease}
+.rows p:hover{background:var(--paper);padding-left:36px}
+@supports (animation-timeline:view()){
+.section-head,.card,.manifesto h2,.manifesto p,.about h2,.about-text,.approach h2,.rows,footer h2,.contact-actions{animation:reveal linear backwards;animation-timeline:view();animation-range:entry 0% entry 38%}
+@keyframes reveal{from{opacity:0;transform:translateY(38px) scale(.985)}to{opacity:1;transform:none}}
+}
+@media(hover:none){a.card:hover{transform:none}a.card:hover .card-media img{transform:none}.rows p:hover{padding-left:28px}}
+@media(max-width:700px){.frame-main,.frame-small{animation-duration:9s}@supports (animation-timeline:view()){.section-head,.card,.manifesto h2,.about h2,.approach h2,footer h2{animation-range:entry 0% entry 28%}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.ticker-track{animation:none}}
