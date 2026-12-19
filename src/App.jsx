@@ -15,7 +15,7 @@ const projects = [
     title: "He Sold a Luxury Festival That Didn't Exist — Now It's Coming Back",
     description: 'The Fyre Festival story — he sold a luxury festival that didn’t exist, and now it’s coming back.',
     duration: '10 min · Unpublished',
-    thumbnail: '/He_s_BACK___1.png', url: '',
+    thumbnail: '/He_s_BACK___3.png', url: '',
   },
   {
     number: '03', accent: 'teal', category: 'History / Politics',
@@ -95,7 +95,7 @@ export default function App() {
         </div>
         <div className="hero-collage" aria-hidden="true">
           <figure className="frame frame-main"><img src="https://i.ytimg.com/vi/JQJlXZi6eHY/maxresdefault.jpg" alt="" /><figcaption>Theranos — featured film</figcaption></figure>
-          <figure className="frame frame-small"><img src="/He_s_BACK___1.png" alt="" /><figcaption>He’s back?</figcaption></figure>
+          <figure className="frame frame-small"><img src="/He_s_BACK___3.png" alt="" /><figcaption>He’s back?</figcaption></figure>
           <div className="badge">42<span>min longest<br />documentary</span></div>
           <div className="star">✦</div>
         </div>
