@@ -23,3 +23,13 @@ footer{padding:110px 10% 28px}footer h2{font-size:clamp(65px,10vw,115px);margin:
 
 /* Project cards link directly to their hosted films. */
 .project-link{display:block;cursor:pointer}.project-link:hover .play-mark{background:var(--blue);border-color:var(--blue);transform:scale(1.06)}.play-mark{transition:transform .2s,background .2s,border-color .2s}.project-image.missile{background-image:linear-gradient(0deg,rgba(30,30,28,.32),rgba(30,30,28,.32)),url('https://commons.wikimedia.org/wiki/Special:FilePath/John_F._Kennedy,_White_House_color_photo_portrait.jpg')}.project-image.fuller{background-image:linear-gradient(0deg,rgba(30,30,28,.28),rgba(30,30,28,.28)),linear-gradient(135deg,#89795e,#3d352a 55%,#171715)}
+/* Polish: featured Theranos, headline, contact email. */
+.logo{white-space:nowrap;font-size:20px}
+.hero h1{font-size:clamp(52px,7.2vw,96px);letter-spacing:-4px;line-height:.98}
+.project-featured{grid-column:1/-1}
+.project-featured .project-image{height:540px}
+.project-featured .project-info h3{font-size:clamp(28px,3.4vw,44px);max-width:900px}
+.project-image.fyre{background-color:#e85d04}
+article.project-link{cursor:default}
+.contact-email{color:var(--sand);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;word-break:break-all}
+@media(max-width:700px){.logo{font-size:16px}.hero h1{font-size:clamp(44px,13vw,64px);letter-spacing:-2px}.project-featured .project-image{height:300px}.hero-note{flex-direction:column;gap:6px}}
